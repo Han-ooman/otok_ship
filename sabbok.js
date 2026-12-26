@@ -59,17 +59,17 @@ function buildSabbok(T,scene){
 
 function createHarbor(){
  const key='otok_ship.harbor.v1', $=id=>document.getElementById(id)
- const state={coins:0,dock:0,wick:0,auto:0,time:Date.now()}
+ const state={coins:0,fleet:0,fish:0,caught:0,sent:0,job:0,day:0,dock:0,wick:0,auto:0,time:Date.now()}
  let persistent=true
  try{
   const old=JSON.parse(localStorage.getItem(key))
   if(old)for(const k of Object.keys(state))if(Number.isFinite(old[k])&&old[k]>=0)state[k]=Math.floor(old[k])
  }catch{persistent=false}
- const rate=()=>state.dock*6
+ const rate=()=>(state.dock+state.fleet*3)*6
  function settle(){
   const now=Date.now(),periods=Math.floor(Math.min(28800000,Math.max(0,now-state.time))/10000)
   if(!state.dock){state.time=now;return 0}
-  const amount=periods*state.dock
+  const amount=periods*(state.dock+state.fleet*3)
   state.coins+=amount
   state.time=now-(Math.max(0,now-state.time)%10000)
   return amount
@@ -79,11 +79,113 @@ function createHarbor(){
   $('storage').hidden=persistent
  }
  const items=[
+  ['fleet','Kapal niaga',4,()=>45*(state.fleet+1),'+18 koin/menit per kapal'],
   ['dock','Dermaga',10,()=>25*state.dock,'+6 koin/menit'],
   ['wick','Sumbu hemat',5,()=>15*(state.wick+1),'−10% pemakaian minyak'],
   ['auto','Pompa otomatis',1,()=>60,'Isi gratis saat minyak habis']
  ]
+ let angling=false,bite=0,aim=0
+ const today=()=>Math.floor((Date.now()+7*3600000)/86400000)
+ const badges=[['dock','Perintis Sabbok'],['caught','Pemancing'],['sent','Kurir sungai'],['fleet','Pemilik armada']]
+ function commit(message){
+  save();render()
+  $('report').textContent=message
+  if(!$('shop').open)flash(message)
+ }
+ $('daily').onclick=()=>{
+  if(state.day>=today())return
+  state.day=today();state.coins+=20;commit('Hadiah hari ini +20 koin')
+ }
+ $('sell').onclick=()=>{
+  const n=state.fish
+  if(!n)return
+  state.coins+=n*8;state.fish=0;commit('Hasil penjualan +'+n*8+' koin')
+ }
+ $('cargo').onclick=()=>{
+  if(state.job||!state.dock)return
+  state.job=1
+  aim=(Math.floor(boat.position.x/12)+2)*12
+  $('shop').close()
+  commit('Antar peti ke dermaga kedua di kanan')
+ }
+ $('cast').onclick=()=>{
+  if(stage!==3)return
+  if(!angling){
+   angling=true
+   bite=performance.now()+1400+Math.random()*2200
+   $('cast').textContent='Menunggu…'
+   $('cast').classList.remove('ready')
+   setTimeout(()=>{
+    if(angling&&performance.now()>=bite-20){
+     $('cast').textContent='Tarik!'
+     $('cast').classList.add('ready')
+    }
+   },Math.ceil(bite-performance.now())+10)
+   return
+  }
+  const delay=performance.now()-bite
+  angling=false
+  $('cast').textContent='Pancing'
+  $('cast').classList.remove('ready')
+  if(delay>=0&&delay<=2400){
+   state.caught++;state.fish++
+   commit('Dapat 1 ikan! Jual di Dermaga Sabbok')
+  }else flash(delay<0?'Terlalu cepat':'Ikan terlepas')
+ }
+ function cancelCast(){
+  angling=false
+  $('cast').textContent='Pancing'
+  $('cast').classList.remove('ready')
+ }
+ $('go').addEventListener('click',cancelCast)
+ $('wallet').addEventListener('click',cancelCast)
+ function tick(x,dt,stage){
+  $('cast').hidden=stage!==3
+  if(angling&&performance.now()>bite+2400){cancelCast();flash('Ikan terlepas')}
+  $('route').hidden=!state.job
+  if(!state.job)return
+  if(!stage||!aim)aim=(Math.floor(x/12)+2)*12
+  $('route').textContent='Peti → '+Math.max(0,Math.ceil(aim-x))+' m'
+  if(stage===3&&x>=aim){
+   state.sent++;state.coins+=18;state.job=0;aim=0
+   commit('Peti tiba! +18 koin')
+  }
+ }
+ async function cloud(write){
+  $('backup').disabled=$('restore').disabled=true
+  const status=$('cloudStatus')
+  try{
+   const response=await fetch('/api/save',{cache:'no-store'})
+   if(!response.ok)throw Error()
+   const previous=await response.json()
+   if(!write&&!previous.data){status.textContent='Belum ada simpanan cloud.';return}
+   if((!write||previous.data)&&!confirm((write?'Timpa simpanan cloud':'Ganti progres perangkat dengan simpanan cloud')+' ('+previous.data.coins+' koin, dermaga '+previous.data.dock+')?'))return
+   if(write){
+    settle()
+    const result=await fetch('/api/save',{method:'PUT',headers:{'Content-Type':'application/json','If-Match':previous.version},body:JSON.stringify(state)})
+    if(!result.ok)throw Error()
+    status.textContent='Progres disimpan ke akun ChatGPT.'
+   }else{
+    for(const k in state)state[k]=previous.data[k]??0
+    aim=0;sync(false)
+    status.textContent='Progres cloud dimuat.'
+   }
+  }catch{status.textContent='Cloud tidak tersedia atau data berubah. Coba lagi di situs online.'}
+  finally{$('backup').disabled=$('restore').disabled=false}
+ }
+ $('backup').onclick=()=>cloud(true)
+ $('restore').onclick=()=>cloud(false)
+
  function render(){
+  $('daily').disabled=state.day>=today()
+  $('daily').textContent=$('daily').disabled?'Sudah diambil':'Ambil 20 koin'
+  $('sell').textContent='Jual · '+state.fish*8+' koin'
+  $('sell').disabled=!state.fish
+  $('catch').textContent=state.fish+' ikan di keranjang'
+  $('cargo').disabled=!!state.job||!state.dock
+  $('cargo').textContent=state.job?'Di perjalanan':'Ambil peti'
+  $('badges').textContent=badges.map(([k,label])=>(state[k]?'★ ':'☆ ')+label).join('   ·   ')
+
   $('balance').textContent=state.coins+' koin'
   $('income').textContent=state.dock?'+'+rate()+' / menit':'Lewati Jembatan Sabbok'
   $('summary').textContent=state.dock?state.coins+' koin · +'+rate()+' per menit':'Lewati Jembatan Sabbok untuk membuka dermaga dan mendapat 25 koin.'
@@ -125,6 +227,7 @@ function createHarbor(){
  window.addEventListener('pagehide',()=>sync(false))
  let crossed=false
  return {
+  state,tick,fishing:()=>angling,
   efficiency:()=>1-state.wick*.1,
   auto:()=>state.auto===1,
   visit(x,running){

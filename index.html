@@ -11,7 +11,7 @@ header:has(#panel:not([hidden])) :is(h1,small){display:none}
 #tank:not([hidden]){display:block;margin:0 auto 6px;background:#a3ecd3}
 body.play footer:has(#tank:not([hidden])) #go{font-size:12px;padding:4px 10px;background:transparent;color:#fff}
 </style>
-<header><div id="panel" hidden><span>Minyak<b></b></span><span>Ketel<b></b></span><span>Tekanan<b></b></span></div><small>SUNGAI BENING</small><h1>Kapal Otok-Otok</h1></header>
+<header><div id="panel" hidden><span>Minyak<b></b></span><span>Ketel<b></b></span><span>Tekanan<b></b></span></div><small>SUNGAI BENING</small><h1>Kapal Otok-Otok</h1><div id="period"></div><div id="route" hidden></div></header>
 <footer><p id="info">Ketel masih kosong</p><button hidden id="tank">Isi minyak</button><button id="go" disabled>Isi air</button></footer>
 <style>
 #wallet{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;background:#103c44f5;color:#ffda78;padding:9px 14px;font-size:16px;border-radius:17px;box-shadow:0 2px 6px #062b3426}
@@ -31,14 +31,38 @@ dialog button:disabled{background:#365f65;color:#f6e2ab}
 </style>
 <button id="wallet" aria-label="Buka Dermaga Sabbok"><b id="balance">0 koin</b> ⚓<span id="income"></span></button>
 <div id="notice" hidden role="status"></div>
+<style>
+#cast{position:fixed;right:4vw;bottom:calc(6% + 146px);background:#164950;color:#ffdb7e;border:1px solid #ffe69c;font-size:15px;padding:12px 19px}
+#cast.ready{background:#ffd058;color:#103c44;transform:scale(1.12)}
+#period,#route{font-size:12px;color:#fff4cf}
+#route{margin-top:4px;color:#ffcf59}
+#shop{scrollbar-width:thin}
+#shop h3{font-size:15px;color:#ffda7c;margin:18px 0 8px}
+#report{color:#9de6d4;font-size:14px}
+#shop section b{font-size:15px}
+#badges{line-height:1.8;color:#ffdd8e;font-size:14px}
+#cloudStatus{margin:8px 0}
+#closeShop{margin-bottom:8px}#shop{scroll-padding:18px}
+@media(max-height:480px){#cast{bottom:42%;right:2%;padding:8px 13px}body.play footer{padding:6px 10px}}
+</style>
+<button id="cast" hidden>Pancing</button>
 <dialog id="shop" aria-labelledby="titleShop">
-<h2 id="titleShop">Dermaga Sabbok</h2><p id="summary"></p>
+<button aria-label="Tutup" style="float:right;padding:4px 11px" onclick="this.closest('dialog').close()">×</button><h2 id="titleShop">Dermaga Sabbok</h2><p id="summary"></p>
+<p id="report" role="status"></p>
+<section><div><b>Hadiah harian</b><span>Setiap tengah malam WIB</span></div><button id="daily"></button></section>
+<section><div><b id="catch"></b><span>8 koin per ikan</span></div><button id="sell"></button></section>
+<section><div><b>Kirim peti</b><span>Lewati dermaga kedua di kanan · +18 koin</span></div><button id="cargo"></button></section>
+<h3>Armada &amp; peningkatan</h3>
+<section><div><b id="fleetName"></b><span id="fleetInfo"></span></div><button id="fleet"></button></section>
 <section><div><b id="dockName"></b><span id="dockInfo"></span></div><button id="dock"></button></section>
 <section><div><b id="wickName"></b><span id="wickInfo"></span></div><button id="wick"></button></section>
 <section><div><b id="autoName"></b><span id="autoInfo"></span></div><button id="auto"></button></section>
 <aside>Dermaga menghasilkan koin tiap 10 detik, termasuk saat kamu pergi hingga 8 jam. Progres tersimpan di browser ini.</aside>
 <p id="storage" hidden>Penyimpanan tidak tersedia. Progres hanya berlaku selama sesi ini.</p>
+<h3>Pencapaian</h3><p id="badges"></p>
+<h3>Akun ChatGPT · Cloud</h3><aside id="cloudStatus">Simpan sebelum pindah perangkat. Muat kembali dengan akun yang sama.</aside>
+<button id="backup">Simpan cloud</button> <button id="restore">Muat cloud</button>
 <button id="closeShop">Kembali ke sungai</button>
 </dialog>
 <script src="sabbok.js"></script>
-<script src="three.min.js"></script><script src="game.js"></script></html>
+<script src="three.min.js"></script><script src="tycoon.js"></script><script src="game.js"></script></html>

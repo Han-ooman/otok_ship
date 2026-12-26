@@ -32,3 +32,12 @@ Biarkan kapal melaju ke kanan melewati Jembatan Sabbok. Lintasan pertama membuka
 - Pompa otomatis mengisi minyak saat habis tanpa biaya tambahan.
 
 Koin dan peningkatan tersimpan di localStorage browser pada alamat game yang sama. Saat kembali, pendapatan dihitung otomatis hingga 8 jam per periode pergi. Mulai ulang hanya mengatur ulang pelayaran. Menghapus data situs juga menghapus progres. Model jembatan dan logika ekonomi ada di sabbok.js.
+
+## Phase 5 • Kampung dan armada
+
+- Buka panel koin untuk mengambil 20 koin setiap hari WIB. Beli hingga empat kapal niaga untuk tambahan 18 koin per menit per kapal.
+- Saat berlayar, tekan **Pancing**. Setelah tombol berubah menjadi **Tarik!**, tekan dalam 2,4 detik. Ikan dijual di panel koin seharga 8 koin per ekor.
+- Ambil peti setelah membuka dermaga. Lewati dermaga kedua ke kanan untuk mendapat 18 koin. Titik tujuan dihitung ulang saat pelayaran dimulai ulang.
+- Rumah panggung, dermaga bertingkat, ikan, armada dan siklus 8 menit dibuat dalam tycoon.js. Pencapaian terbuka dari dermaga, tangkapan, pengiriman, dan kapal niaga pertama.
+- Simpan dan muat cloud secara manual dari panel koin pada situs privat. Catatan ekonomi dan pencapaian mengikuti akun. Posisi kapal dan kondisi ketel dimulai ulang ketika halaman dibuka. Versi HTML lokal tetap bisa dimainkan dengan simpanan browser saja.
+- Untuk hosting yang menyediakan identitas ChatGPT tepercaya dan penyimpanan R2, atur binding BUCKET di manifest hosting lokal lalu jalankan `node build.mjs`. Worker hanya boleh berjalan di belakang layanan yang memasok dan mengamankan header identitas. Data progres berasal dari klien dan ditujukan untuk permainan pribadi.
