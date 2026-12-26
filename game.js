@@ -255,7 +255,8 @@ function updateEngine(dt,now){
   engine.pressure=Math.max(engine.pressure,.7*fraction**3)
  }
  if(stage===3){
-  engine.fuel=Math.max(0,engine.fuel-dt*(.55+.35*load))
+  engine.fuel=Math.max(0,engine.fuel-dt*(.55+.35*load)*harbor.efficiency())
+  if(!engine.fuel&&harbor.auto())engine.fuel=100
   if(!engine.fuel){
    stage=4
    clearControls()
@@ -418,10 +419,14 @@ function drive(dt){
  pulse+=dt*(2+engine.pressure*4+thrust*.9)
  if(Math.floor(pulse)!==last&&engine.pressure>.05){last=Math.floor(pulse);knock()}
 }
+const bridge=buildSabbok(T,scene), harbor=createHarbor()
+const shop=document.getElementById("shop")
+shop.addEventListener("close",clearControls)
 boat.rotation.order='YXZ'
 renderer.setAnimationLoop(()=>{
  const now=performance.now(),t=now/1000,dt=Math.min(.05,(now-previous)/1000)
  previous=now
+ if(shop.open){clearControls();return}
  updateEngine(dt,now)
  if(stage===2&&now-start>=2000){
   stage=3
@@ -444,6 +449,7 @@ renderer.setAnimationLoop(()=>{
 
  const {x,z}=boat.position
  stream(x)
+ harbor.visit(bridge(boat.position,dt),stage>=3)
  camera.position.set(x,8,z+8)
  camera.lookAt(x,0,z)
  renderer.render(scene,camera)

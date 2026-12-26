@@ -13,4 +13,32 @@ body.play footer:has(#tank:not([hidden])) #go{font-size:12px;padding:4px 10px;ba
 </style>
 <header><div id="panel" hidden><span>Minyak<b></b></span><span>Ketel<b></b></span><span>Tekanan<b></b></span></div><small>SUNGAI BENING</small><h1>Kapal Otok-Otok</h1></header>
 <footer><p id="info">Ketel masih kosong</p><button hidden id="tank">Isi minyak</button><button id="go" disabled>Isi air</button></footer>
+<style>
+#wallet{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;background:#103c44f5;color:#ffda78;padding:9px 14px;font-size:16px;border-radius:17px;box-shadow:0 2px 6px #062b3426}
+#wallet span{display:block;font-size:11px;color:#c1f3e5;margin-top:2px}
+#notice{position:fixed;top:24%;left:50%;transform:translateX(-50%);background:#ffdf87;color:#103c44;font-weight:700;padding:9px 15px;border-radius:17px;text-align:center;width:max-content;max-width:82%;pointer-events:none}
+dialog{width:min(380px,83vw);padding:20px;background:#103c44;color:#fff8dc;border:1px solid #75b7aa;border-radius:24px;max-height:78dvh}
+dialog::backdrop{background:#052e37aa}
+dialog h2{margin:0 0 6px;font-size:22px}
+#summary{color:#ffd46c}
+dialog section{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 0;border-top:1px solid #ffffff30}
+dialog section span,dialog aside{display:block;font-size:13px;color:#c1e5dc;margin-top:4px}
+dialog button{font-size:14px;padding:10px;white-space:nowrap}
+dialog button:disabled{background:#365f65;color:#f6e2ab}
+#closeShop{width:100%;margin-top:14px}
+@media(max-width:750px){header,body.play header{top:10px;left:auto;right:9px;transform:none;padding:10px 12px}header h1,body.play h1{font-size:16px}header small{font-size:9px;letter-spacing:1px}#wallet{top:10px;left:8px;padding:9px;font-size:14px}#wallet span{font-size:10px}#panel:not([hidden]){gap:9px;font-size:10px}#panel b{font-size:13px}}
+@media(max-width:370px){#income{max-width:90px}header,body.play header{padding:10px 7px}header h1{font-size:14px}}
+</style>
+<button id="wallet" aria-label="Buka Dermaga Sabbok"><b id="balance">0 koin</b> ⚓<span id="income"></span></button>
+<div id="notice" hidden role="status"></div>
+<dialog id="shop" aria-labelledby="titleShop">
+<h2 id="titleShop">Dermaga Sabbok</h2><p id="summary"></p>
+<section><div><b id="dockName"></b><span id="dockInfo"></span></div><button id="dock"></button></section>
+<section><div><b id="wickName"></b><span id="wickInfo"></span></div><button id="wick"></button></section>
+<section><div><b id="autoName"></b><span id="autoInfo"></span></div><button id="auto"></button></section>
+<aside>Dermaga menghasilkan koin tiap 10 detik, termasuk saat kamu pergi hingga 8 jam. Progres tersimpan di browser ini.</aside>
+<p id="storage" hidden>Penyimpanan tidak tersedia. Progres hanya berlaku selama sesi ini.</p>
+<button id="closeShop">Kembali ke sungai</button>
+</dialog>
+<script src="sabbok.js"></script>
 <script src="three.min.js"></script><script src="game.js"></script></html>
