@@ -45,24 +45,62 @@ dialog button:disabled{background:#365f65;color:#f6e2ab}
 #closeShop{margin-bottom:8px}#shop{scroll-padding:18px}
 @media(max-height:480px){#cast{bottom:42%;right:2%;padding:8px 13px}body.play footer{padding:6px 10px}}
 </style>
+<style>
+button,header,footer,#wallet,#chart{box-shadow:0 3px 0 #052b3a44,0 6px 14px #09313622}
+header,footer,#wallet,#chart{border:1px solid #fff3ce42;background:#083841f5;border-radius:18px}
+button:active{transform:translateY(2px)}
+#chart{position:fixed;top:92px;left:12px;padding:5px;line-height:1.3;color:#ffdf93;font-size:12px}
+#chart canvas{border-radius:12px;width:144px;height:auto;margin-bottom:3px}
+#chart.mini canvas{display:none}
+#chart.mini{padding:7px 11px}
+#shop{padding:17px;background:linear-gradient(#164d50,#092f3e);border:1px solid #75b7aa}
+#shop nav{display:flex;gap:4px;margin:12px 0 8px;background:#082f39;border-radius:15px;padding:4px}
+#shop nav button{flex:1;padding:9px 5px;background:transparent;color:#cceadf;box-shadow:none;font-size:13px}
+#shop nav .chosen{background:#ffd274;color:#163e41;border-radius:12px}
+#shop section{margin:7px 0;background:#ffffff09;border:1px solid #ffffff14;padding:11px;border-radius:15px}
+#shop section b{font-weight:600}
+select{background:#11434b;color:#ffdf90;font:inherit;border:1px solid #568380;padding:6px;border-radius:10px}
+#sound{width:100%;margin-top:10px}
+#summary{font-size:14px}
+#report:empty{display:none}
+#shop button:disabled{box-shadow:none}
+@media(max-width:750px){#chart{left:9px;top:83px}#chart canvas{width:113px}#shop section{padding:9px}#shop button{font-size:13px}}
+@media(max-height:480px){#chart{top:76px;left:10px}#chart canvas{width:102px}body.play #cast{bottom:43%}}
+</style>
+<button id="chart" title="Perbesar atau ringkas peta" onclick="this.classList.toggle('mini')"><canvas id="map" width="360" height="112"></canvas><span id="place">Sabbok</span></button>
 <button id="cast" hidden>Pancing</button>
 <dialog id="shop" aria-labelledby="titleShop">
 <button aria-label="Tutup" style="float:right;padding:4px 11px" onclick="this.closest('dialog').close()">×</button><h2 id="titleShop">Dermaga Sabbok</h2><p id="summary"></p>
 <p id="report" role="status"></p>
-<section><div><b>Hadiah harian</b><span>Setiap tengah malam WIB</span></div><button id="daily"></button></section>
-<section><div><b id="catch"></b><span>8 koin per ikan</span></div><button id="sell"></button></section>
+<nav><button class="chosen">Pasar</button><button>Armada</button><button>Kapal</button><button>Akun</button></nav>
+<article><section><div><b>Hadiah harian</b><span>Setiap tengah malam WIB</span></div><button id="daily"></button></section>
+<section><div><b id="catch"></b><span id="species"></span></div><button id="sell"></button></section>
 <section><div><b>Kirim peti</b><span>Lewati dermaga kedua di kanan · +18 koin</span></div><button id="cargo"></button></section>
-<h3>Armada &amp; peningkatan</h3>
+</article><article hidden><h3>Armada &amp; peningkatan</h3>
 <section><div><b id="fleetName"></b><span id="fleetInfo"></span></div><button id="fleet"></button></section>
 <section><div><b id="dockName"></b><span id="dockInfo"></span></div><button id="dock"></button></section>
 <section><div><b id="wickName"></b><span id="wickInfo"></span></div><button id="wick"></button></section>
 <section><div><b id="autoName"></b><span id="autoInfo"></span></div><button id="auto"></button></section>
 <aside>Dermaga menghasilkan koin tiap 10 detik, termasuk saat kamu pergi hingga 8 jam. Progres tersimpan di browser ini.</aside>
 <p id="storage" hidden>Penyimpanan tidak tersedia. Progres hanya berlaku selama sesi ini.</p>
-<h3>Pencapaian</h3><p id="badges"></p>
+</article><article hidden>
+<h3>Galangan kapal</h3>
+<section>Cat <select aria-label="Cat" id="paintId"><option value="0">Merah</option><option value="1">Biru</option><option value="2">Hijau</option><option value="3">Ungu</option></select></section>
+<section>Motif <select aria-label="Motif" id="styleId"><option value="0">Polos</option><option value="1">Belah ketupat</option><option value="2">Garis</option></select></section>
+<section>Bentuk <select aria-label="Bentuk" id="shapeId"><option value="0">Klasik</option><option value="1">Ramping</option><option value="2">Lebar</option></select></section>
+<aside>Tampilan berubah saat kembali ke sungai. Performa mesin tetap sama.</aside>
+<button id="sound">♫ Musik &amp; sungai · Mati</button>
+</article><article hidden><h3>Pencapaian</h3><p id="badges"></p>
 <h3>Akun ChatGPT · Cloud</h3><aside id="cloudStatus">Simpan sebelum pindah perangkat. Muat kembali dengan akun yang sama.</aside>
 <button id="backup">Simpan cloud</button> <button id="restore">Muat cloud</button>
-<button id="closeShop">Kembali ke sungai</button>
+</article><button id="closeShop">Kembali ke sungai</button>
 </dialog>
-<script src="sabbok.js"></script>
+<script>
+const tabs=[...document.querySelectorAll('#shop nav button')]
+tabs.forEach((button,i)=>button.onclick=()=>{
+ tabs.forEach((b,j)=>b.classList.toggle('chosen',i===j))
+ document.querySelectorAll('#shop article').forEach((panel,j)=>panel.hidden=i!==j)
+})
+</script>
+<script src="sungai.js"></script><script src="sabbok.js"></script>
 <script src="three.min.js"></script><script src="tycoon.js"></script><script src="game.js"></script></html>

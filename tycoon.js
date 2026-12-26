@@ -42,8 +42,8 @@ function buildVillage(){
   buildings.count=windows.count=0
   for(let i=section*12-36;i<=section*12+36;i+=6){
    const side=-1,z=bank(i,side)
-   if(i!==6)house(i,z-1.08,side,Math.abs(i/6)%4)
-   if(i%12===0)house(i,bank(i,1)+2,1,Math.abs(i/6+1)%4)
+   if(i!==0&&i!==6&&![12,18,24,30].includes(i))house(i,z-1.08,side,Math.abs(i/6)%4)
+   if(i%12===0&&i!==12)house(i,bank(i,1)+2,1,Math.abs(i/6+1)%4)
    if(i%12===0){
     const length=7+Math.floor(level/2)
     for(let j=0;j<length;j++)block(j%2?0xbd8052:0xd79b65,i,.33,z+.22*j,1.55,.14,.21)
@@ -85,11 +85,11 @@ function buildVillage(){
   refresh(x,state.dock)
   const phase=(Date.now()/1000%480)/480
   const light=.5-.5*Math.cos(phase*2*Math.PI)
-  hemi.intensity=.58+light*1.29
-  hemi.color.copy(night).lerp(day,.35+light*.65)
-  sun.intensity=.12+2.13*light
+  hemi.intensity=1.05+light*.82
+  hemi.color.copy(night).lerp(day,.52+light*.48)
+  sun.intensity=.44+1.81*light
   sun.color.set(0xff8846).lerp(day,light)
-  river.daylight.value=.36+.64*light
+  river.daylight.value=.5+.5*light
   windows.material.color.setScalar(1.8-light*1.36)
   fleet.forEach((g,i)=>{
    g.visible=i<state.fleet

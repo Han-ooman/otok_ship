@@ -22,11 +22,11 @@ export default {
   if(!version)return reply({},428)
   const body=await request.json().catch(()=>null)
   const save={}
-  for(const k of ['coins','dock','time','wick','auto','fleet','day','caught','fish','sent','job']){
+  for(const k of ['coins','dock','time','wick','auto','fleet','day','caught','fish','rare','epic','paintId','styleId','shapeId','sent','job']){
    if(!Number.isSafeInteger(body?.[k])||body[k]<0)return reply({},400)
    save[k]=body[k]
   }
-  if(save.dock>10||save.auto>1||save.wick>5||save.fleet>4||save.job>1)return reply({},400)
+  if(save.paintId>3||save.styleId>2||save.shapeId>2||save.rare+save.epic>save.fish||save.dock>10||save.auto>1||save.wick>5||save.fleet>4||save.job>1)return reply({},400)
   const result=await env.BUCKET.put(key,JSON.stringify(save),{onlyIf:version==='new'?{etagDoesNotMatch:'*'}:{etagMatches:version}})
   return reply({},result?200:409)
  }

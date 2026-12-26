@@ -59,7 +59,7 @@ function buildSabbok(T,scene){
 
 function createHarbor(){
  const key='otok_ship.harbor.v1', $=id=>document.getElementById(id)
- const state={coins:0,fleet:0,fish:0,caught:0,sent:0,job:0,day:0,dock:0,wick:0,auto:0,time:Date.now()}
+ const state={coins:0,fleet:0,rare:0,epic:0,paintId:0,styleId:0,shapeId:0,fish:0,caught:0,sent:0,job:0,day:0,dock:0,wick:0,auto:0,time:Date.now()}
  let persistent=true
  try{
   const old=JSON.parse(localStorage.getItem(key))
@@ -84,6 +84,8 @@ function createHarbor(){
   ['wick','Sumbu hemat',5,()=>15*(state.wick+1),'−10% pemakaian minyak'],
   ['auto','Pompa otomatis',1,()=>60,'Isi gratis saat minyak habis']
  ]
+ const fishValue=()=>state.fish*8+state.rare*10+state.epic*37
+ for(const k of ["paintId","styleId","shapeId"])$(k).onchange=()=>{state[k]=Number($(k).value);save();render()}
  let angling=false,bite=0,aim=0
  const today=()=>Math.floor((Date.now()+7*3600000)/86400000)
  const badges=[['dock','Perintis Sabbok'],['caught','Pemancing'],['sent','Kurir sungai'],['fleet','Pemilik armada']]
@@ -99,7 +101,7 @@ function createHarbor(){
  $('sell').onclick=()=>{
   const n=state.fish
   if(!n)return
-  state.coins+=n*8;state.fish=0;commit('Hasil penjualan +'+n*8+' koin')
+  const amount=fishValue();state.coins+=amount;state.fish=state.rare=state.epic=0;commit('Hasil penjualan +'+amount+' koin')
  }
  $('cargo').onclick=()=>{
   if(state.job||!state.dock)return
@@ -129,7 +131,10 @@ function createHarbor(){
   $('cast').classList.remove('ready')
   if(delay>=0&&delay<=2400){
    state.caught++;state.fish++
-   commit('Dapat 1 ikan! Jual di Dermaga Sabbok')
+   const roll=Math.random()
+   if(roll<.06)state.epic++
+   else if(roll<.30)state.rare++
+   commit(roll<.06?"Arwana · Istimewa · 45 koin":roll<.30?"Baung · Langka · 18 koin":"Seluang · Biasa · 8 koin")
   }else flash(delay<0?'Terlalu cepat':'Ikan terlepas')
  }
  function cancelCast(){
@@ -177,9 +182,11 @@ function createHarbor(){
  $('restore').onclick=()=>cloud(false)
 
  function render(){
+  $("species").textContent="Seluang "+(state.fish-state.rare-state.epic)+" · Baung "+state.rare+" · Arwana "+state.epic
+  for(const k of ["paintId","styleId","shapeId"])$(k).value=state[k]
   $('daily').disabled=state.day>=today()
   $('daily').textContent=$('daily').disabled?'Sudah diambil':'Ambil 20 koin'
-  $('sell').textContent='Jual · '+state.fish*8+' koin'
+  $('sell').textContent='Jual · '+ fishValue()+' koin'
   $('sell').disabled=!state.fish
   $('catch').textContent=state.fish+' ikan di keranjang'
   $('cargo').disabled=!!state.job||!state.dock

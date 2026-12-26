@@ -80,7 +80,8 @@ flame.visible=false
 // Dasar sungai, tepian, dan air tembus pandang
 const bed=box(scene,0xa6ceaa,0,-.62,0,100,.1,64)
 // Riak permukaan, cahaya dasar sungai, dan gelombang haluan dalam koordinat dunia.
-const river={daylight:{value:1},clock:{value:0},center:{value:new T.Vector2()},axis:{value:new T.Vector2(1,0)},speed:{value:0}}
+const reflection=new T.WebGLRenderTarget(384,384)
+const river={image:{value:reflection.texture},viewport:{value:new T.Vector2()},daylight:{value:1},clock:{value:0},center:{value:new T.Vector2()},axis:{value:new T.Vector2(1,0)},speed:{value:0}}
 const water=new T.Mesh(new T.PlaneGeometry(100,64),new T.ShaderMaterial({
  transparent:true,depthWrite:false,uniforms:river,
  vertexShader:`
@@ -93,7 +94,8 @@ const water=new T.Mesh(new T.PlaneGeometry(100,64),new T.ShaderMaterial({
  fragmentShader:`
  varying vec2 world;
  uniform float clock,speed,daylight;
- uniform vec2 center,axis;
+ uniform vec2 center,axis,viewport;
+ uniform sampler2D image;
  void main(){
   float t=clock;
   vec2 p=world;
@@ -116,6 +118,11 @@ const water=new T.Mesh(new T.PlaneGeometry(100,64),new T.ShaderMaterial({
   float foam=clamp(sun*.83+rings*.32+wake*(.76+.15*wave),0.,1.);
   gl_FragColor=vec4(mix(col*(1.-.83*shadow),vec3(.86,1.,.98),foam),clamp(.67-.25*shore+.24*shadow+.38*foam,0.,1.));
   gl_FragColor.rgb*=daylight;
+  vec2 uv=gl_FragCoord.xy/viewport;
+  uv+=vec2(.004*sin(q.y*2.+t),.006*wave);
+  vec4 reflected=texture2D(image,uv);
+  gl_FragColor.rgb=mix(gl_FragColor.rgb,reflected.rgb,.42*reflected.a*(1.-foam));
+  gl_FragColor.a+=.12*reflected.a;
   #include <colorspace_fragment>
  }`
 }))
@@ -172,7 +179,7 @@ function stream(x){
    place(rocks,0xcbb476,i,0,z,.94,.32,.73)
    if(Math.abs(i-Math.round(i/6)*6)>1)place(rocks,i%2?0x397e4f:0x87b746,i,.24,z+s*.75,.98,.45+rand(),1.1)
    place(rocks,0x618377,i+.4,.03,z-s*.43,.4,.3,.4)
-   if(rand()<.24&&Math.abs(i-Math.round(i/6)*6)>2&&Math.abs(i-4)>2){
+   if(rand()<.24&&Math.abs(i-15)>4&&Math.abs(i-28)>4&&Math.abs(i-Math.round(i/6)*6)>2&&Math.abs(i-4)>2){
     place(land,0x8e643b,i,.9,z+s*1.8,.27,2,.27)
     place(rocks,0x267656,i,2,z+s*1.8,1.25,1.3,1.2)
     place(rocks,0x67a84f,i+.26,2.66,z+s*1.8,.94,1,.93)
@@ -197,7 +204,7 @@ function stream(x){
  }
 }
 function resize(){
- const aspect=innerWidth/innerHeight,h=Math.max(7.6,4.9/aspect)
+ const aspect=innerWidth/innerHeight,h=Math.max(9.7,5.75/aspect)
  Object.assign(camera,{left:-h*aspect,right:h*aspect,top:h,bottom:-h})
  camera.updateProjectionMatrix()
  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
@@ -422,6 +429,8 @@ function drive(dt){
 }
 const bridge=buildSabbok(T,scene), harbor=createHarbor()
 const village=buildVillage()
+const landmarks=scenery(), drawMap=atlas()
+soundscape()
 const shop=document.getElementById("shop")
 shop.addEventListener("close",clearControls)
 boat.rotation.order='YXZ'
@@ -455,7 +464,21 @@ renderer.setAnimationLoop(()=>{
  village(t,x,harbor.state)
  harbor.visit(bridge(boat.position,dt),stage>=3)
  harbor.tick(x,dt,stage)
- camera.position.set(x,8,z+8)
- camera.lookAt(x,0,z)
+ landmarks(t,x)
+ drawMap(x,z,harbor.state)
+ const focus=z-2.25
+ camera.position.set(x,24,focus+24)
+ camera.lookAt(x,0,focus)
+ renderer.getDrawingBufferSize(river.viewport.value)
+ const bg=scene.background
+ scene.background=null
+ bed.visible=water.visible=rocks.visible=false
+ scene.scale.y=-1
+ renderer.setRenderTarget(reflection)
+ renderer.render(scene,camera)
+ renderer.setRenderTarget(null)
+ scene.scale.y=1
+ bed.visible=water.visible=rocks.visible=true
+ scene.background=bg
  renderer.render(scene,camera)
 })
