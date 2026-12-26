@@ -1,6 +1,6 @@
 # Kapal Otok-Otok
 
-Game 3D jelajah bebas di Sungai Bening, terinspirasi mainan kapal seng bertenaga uap. Phase 3 (v0.3.0) menambahkan arus, hambatan air, benturan, dan simulasi ketel.
+Game 3D jelajah bebas di Sungai Bening, terinspirasi mainan kapal seng bertenaga uap. Phase 4 menambahkan Jembatan Sabbok dan penghasilan dermaga.
 
 ## Cara bermain
 
@@ -22,3 +22,13 @@ Tidak ada garis finis. Gunakan **Mulai ulang** untuk kembali ke titik awal. Suhu
 ## Sketsa awal
 
 ![Tampak atas dan potongan samping kapal](Blueprint.svg)
+
+## Dermaga Sabbok
+
+Biarkan kapal melaju ke kanan melewati Jembatan Sabbok. Lintasan pertama membuka dermaga tingkat 1 dan memberi 25 koin satu kali. Tekan saldo di kiri atas untuk membuka toko. Kapal berhenti sementara selama toko terbuka.
+
+- Dermaga menghasilkan 1 koin tiap 10 detik per tingkat, maksimal tingkat 10.
+- Sumbu hemat mengurangi konsumsi minyak 10% per tingkat, maksimal 50%.
+- Pompa otomatis mengisi minyak saat habis tanpa biaya tambahan.
+
+Koin dan peningkatan tersimpan di localStorage browser pada alamat game yang sama. Saat kembali, pendapatan dihitung otomatis hingga 8 jam per periode pergi. Mulai ulang hanya mengatur ulang pelayaran. Menghapus data situs juga menghapus progres. Model jembatan dan logika ekonomi ada di sabbok.js.
