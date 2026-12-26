@@ -1,6 +1,6 @@
 # Kapal Otok-Otok
 
-Game 3D jelajah bebas di Sungai Bening, terinspirasi mainan kapal seng bertenaga uap. Phase 4 menambahkan Jembatan Sabbok dan penghasilan dermaga.
+Game 3D jelajah bebas di Sungai Bening, terinspirasi mainan kapal seng bertenaga uap. Phase 6 menambahkan wisata sungai dan pilihan tampilan kapal.
 
 ## Cara bermain
 
@@ -36,8 +36,15 @@ Koin dan peningkatan tersimpan di localStorage browser pada alamat game yang sam
 ## Phase 5 • Kampung dan armada
 
 - Buka panel koin untuk mengambil 20 koin setiap hari WIB. Beli hingga empat kapal niaga untuk tambahan 18 koin per menit per kapal.
-- Saat berlayar, tekan **Pancing**. Setelah tombol berubah menjadi **Tarik!**, tekan dalam 2,4 detik. Ikan dijual di panel koin seharga 8 koin per ekor.
+- Saat berlayar, tekan **Pancing**. Setelah tombol berubah menjadi **Tarik!**, tekan dalam 2,4 detik. Ikan dijual di panel koin seharga nilai sesuai spesies.
 - Ambil peti setelah membuka dermaga. Lewati dermaga kedua ke kanan untuk mendapat 18 koin. Titik tujuan dihitung ulang saat pelayaran dimulai ulang.
 - Rumah panggung, dermaga bertingkat, ikan, armada dan siklus 8 menit dibuat dalam tycoon.js. Pencapaian terbuka dari dermaga, tangkapan, pengiriman, dan kapal niaga pertama.
 - Simpan dan muat cloud secara manual dari panel koin pada situs privat. Catatan ekonomi dan pencapaian mengikuti akun. Posisi kapal dan kondisi ketel dimulai ulang ketika halaman dibuka. Versi HTML lokal tetap bisa dimainkan dengan simpanan browser saja.
 - Untuk hosting yang menyediakan identitas ChatGPT tepercaya dan penyimpanan R2, atur binding BUCKET di manifest hosting lokal lalu jalankan `node build.mjs`. Worker hanya boleh berjalan di belakang layanan yang memasok dan mengamankan header identitas. Data progres berasal dari klien dan ditujukan untuk permainan pribadi.
+
+## Phase 6 • Jelajah Sambas
+
+- Susuri sungai ke kanan dari Sabbok untuk menemukan Keraton dan Masjid Jami. Keduanya merupakan interpretasi low-poly dengan posisi fiktif. Ketuk peta untuk meringkasnya.
+- Tekan saldo lalu pilih Pasar, Armada, Kapal, atau Akun. Tab Kapal menyediakan empat warna, tiga motif dan tiga proporsi kapal. Perubahan bersifat kosmetik. Musik dan suara sungai sintetis dapat diaktifkan di tab yang sama.
+- Hasil pancingan terdiri dari seluang (70%, 8 koin), baung (24%, 18 koin) dan arwana (6%, 45 koin). Ikan dari versi lama tetap bernilai 8 koin.
+- sungai.js menangani landmark, pendayung, peta, suara, dan tampilan kapal. Shader air memakai pantulan dari render kedua beresolusi rendah.

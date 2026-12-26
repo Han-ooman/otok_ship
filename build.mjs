@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-const files=['index.html','game.js','tycoon.js','sabbok.js','three.min.js','THREE-LICENSE.txt']
+const files=['index.html','game.js','tycoon.js','sungai.js','sabbok.js','three.min.js','THREE-LICENSE.txt']
 const assets=Object.fromEntries(files.map(f=>['/'+f,fs.readFileSync(f,'utf8')]))
 fs.mkdirSync('dist/server',{recursive:true})
 fs.mkdirSync('dist/.openai',{recursive:true})
