@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#20465a"/></pattern></defs>
+<rect width="1200" height="760" fill="#102e42"/><rect width="1200" height="760" fill="url(#grid)"/>
+<g font-family="DejaVu Sans" fill="#fff4d5" font-size="19">
+<text x="54" y="79" font-size="48" font-weight="bold">Kapal Otok-Otok</text><text x="870" y="72" fill="#77dfcf">ASET  01    /    FASE  01</text>
+<path d="M54 110H1146M765 140V700M54 700H1146" stroke="#6196a4"/>
+<text x="54" y="157" fill="#77dfcf">A    /    TAMPAK ATAS</text>
+<g stroke="#fff4d5" stroke-width="3" stroke-linejoin="round">
+<path d="M88 265H340M88 301H340" stroke-width="10" stroke="#e99859"/>
+<path d="M145 200H440Q585 200 685 283Q585 366 440 366H145Z" fill="#eb5038"/>
+<path d="M158 214H440Q572 214 658 283Q572 352 440 352H158Z" fill="#ffca50"/>
+<path d="M164 232H339V334H164Z" fill="#173d50"/>
+<path d="M88 265H334M88 301H334" stroke-width="8" stroke="#e99859"/>
+<rect x="306" y="219" width="200" height="128" rx="13" fill="#128d8e"/>
+<path d="M405 220V345" stroke-width="26"/><circle cx="405" cy="283" r="29" fill="#ed543a"/><circle cx="405" cy="283" r="17" fill="#102e42"/>
+<path d="M146 384V398M146 391H685M685 384V398" fill="none"/>
+</g><text x="327" y="421">3,2 unit model</text>
+<text x="54" y="473" fill="#77dfcf">B    /    POTONGAN SAMPING</text>
+<g stroke="#fff4d5" stroke-width="3" stroke-linejoin="round">
+<path fill="#ed543a" d="M145 593H526L685 576L622 651H159Z"/>
+<path stroke="#ffca50" stroke-width="10" d="M150 609H526L663 596"/>
+<path fill="#ed543a" d="M380 539V489H430V539Z"/><path stroke-width="9" d="M375 489H435"/>
+<path fill="#128d8e" d="M306 593V526H506V593H485V542H327V593Z"/>
+<path fill="none" stroke="#ef9853" stroke-width="9" d="M86 641H200L328 556H364"/>
+<rect fill="#ef9853" x="351" y="546" width="106" height="16" rx="8"/>
+<path fill="#ffbd32" stroke="none" d="M394 591Q385 582 406 565Q405 573 415 581Q417 592 394 591"/>
+<path stroke="#70e5df" stroke-dasharray="10 6" d="M55 631H718"/>
+</g>
+<text x="810" y="160" fill="#77dfcf">C    /    KOMPONEN</text>
+<text x="810" y="214" font-weight="bold">01   Lambung seng</text><text x="810" y="246">Haluan lancip, buritan datar</text>
+<text x="810" y="305" font-weight="bold">02   Dua pipa buritan</text><text x="810" y="337">Ujung terendam saat melaju</text>
+<text x="810" y="396" font-weight="bold">03   Ketel tembaga</text><text x="810" y="428">Sumbu di bawah pelat ketel</text>
+<text x="810" y="487" font-weight="bold">04   Atap dan cerobong</text><text x="810" y="519">Aksen cat mainan klasik</text>
+<text x="810" y="594" fill="#77dfcf">D    /    PALET SUNGAI</text>
+<path stroke-width="46" stroke="#55cfc6" d="M810 646h75"/><path stroke-width="46" stroke="#176e70" d="M885 646h75"/><path stroke-width="46" stroke="#e6cf99" d="M960 646h75"/><path stroke-width="46" stroke="#87b659" d="M1035 646h75"/>
+<text x="54" y="737" font-size="16">HAN-OOMAN     /     THREE.JS                                      Sketsa proporsi untuk pemodelan 3D</text></g></svg>
