@@ -80,7 +80,7 @@ flame.visible=false
 // Dasar sungai, tepian, dan air tembus pandang
 const bed=box(scene,0xa6ceaa,0,-.62,0,100,.1,64)
 // Riak permukaan, cahaya dasar sungai, dan gelombang haluan dalam koordinat dunia.
-const river={clock:{value:0},center:{value:new T.Vector2()},axis:{value:new T.Vector2(1,0)},speed:{value:0}}
+const river={daylight:{value:1},clock:{value:0},center:{value:new T.Vector2()},axis:{value:new T.Vector2(1,0)},speed:{value:0}}
 const water=new T.Mesh(new T.PlaneGeometry(100,64),new T.ShaderMaterial({
  transparent:true,depthWrite:false,uniforms:river,
  vertexShader:`
@@ -92,7 +92,7 @@ const water=new T.Mesh(new T.PlaneGeometry(100,64),new T.ShaderMaterial({
  }`,
  fragmentShader:`
  varying vec2 world;
- uniform float clock,speed;
+ uniform float clock,speed,daylight;
  uniform vec2 center,axis;
  void main(){
   float t=clock;
@@ -115,6 +115,7 @@ const water=new T.Mesh(new T.PlaneGeometry(100,64),new T.ShaderMaterial({
   float wake=(1.-smoothstep(.015,.115,abs(edge)))*smoothstep(0.,.65,back)*(1.-smoothstep(1.,5.,back))*speed;
   float foam=clamp(sun*.83+rings*.32+wake*(.76+.15*wave),0.,1.);
   gl_FragColor=vec4(mix(col*(1.-.83*shadow),vec3(.86,1.,.98),foam),clamp(.67-.25*shore+.24*shadow+.38*foam,0.,1.));
+  gl_FragColor.rgb*=daylight;
   #include <colorspace_fragment>
  }`
 }))
@@ -169,9 +170,9 @@ function stream(x){
    const z=bank(i,s)
    place(land,0x72ab50,i,-.12,z+s*15,1.001,.5,30)
    place(rocks,0xcbb476,i,0,z,.94,.32,.73)
-   place(rocks,i%2?0x397e4f:0x87b746,i,.24,z+s*.75,.98,.45+rand(),1.1)
+   if(Math.abs(i-Math.round(i/6)*6)>1)place(rocks,i%2?0x397e4f:0x87b746,i,.24,z+s*.75,.98,.45+rand(),1.1)
    place(rocks,0x618377,i+.4,.03,z-s*.43,.4,.3,.4)
-   if(rand()<.24){
+   if(rand()<.24&&Math.abs(i-Math.round(i/6)*6)>2&&Math.abs(i-4)>2){
     place(land,0x8e643b,i,.9,z+s*1.8,.27,2,.27)
     place(rocks,0x267656,i,2,z+s*1.8,1.25,1.3,1.2)
     place(rocks,0x67a84f,i+.26,2.66,z+s*1.8,.94,1,.93)
@@ -420,6 +421,7 @@ function drive(dt){
  if(Math.floor(pulse)!==last&&engine.pressure>.05){last=Math.floor(pulse);knock()}
 }
 const bridge=buildSabbok(T,scene), harbor=createHarbor()
+const village=buildVillage()
 const shop=document.getElementById("shop")
 shop.addEventListener("close",clearControls)
 boat.rotation.order='YXZ'
@@ -427,6 +429,7 @@ renderer.setAnimationLoop(()=>{
  const now=performance.now(),t=now/1000,dt=Math.min(.05,(now-previous)/1000)
  previous=now
  if(shop.open){clearControls();return}
+ if(harbor.fishing()){clearControls();harbor.tick(boat.position.x,dt,stage);return}
  updateEngine(dt,now)
  if(stage===2&&now-start>=2000){
   stage=3
@@ -449,7 +452,9 @@ renderer.setAnimationLoop(()=>{
 
  const {x,z}=boat.position
  stream(x)
+ village(t,x,harbor.state)
  harbor.visit(bridge(boat.position,dt),stage>=3)
+ harbor.tick(x,dt,stage)
  camera.position.set(x,8,z+8)
  camera.lookAt(x,0,z)
  renderer.render(scene,camera)
