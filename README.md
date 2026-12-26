@@ -1,0 +1,24 @@
+# Kapal Otok-Otok
+
+Game 3D jelajah bebas di Sungai Bening, terinspirasi mainan kapal seng bertenaga uap. Phase 3 (v0.3.0) menambahkan arus, hambatan air, benturan, dan simulasi ketel.
+
+## Cara bermain
+
+Buka `index.html` di browser dengan WebGL aktif. Semua aset dan pustaka tersedia lokal. Untuk menjalankan server lokal, gunakan `python -m http.server 8080` dari folder proyek lalu buka http://localhost:8080.
+
+1. Tekan **Isi air**, lalu **Nyalakan sumbu**. Kapal mulai melaju otomatis setelah dua detik.
+2. Arahkan kapal dengan joystick layar, analog kiri gamepad yang didukung browser, atau WASD. W mengarah ke atas layar, A ke kiri, S ke bawah dan D ke kanan.
+3. Lepaskan kemudi untuk berlayar otomatis. Arus mengarah ke kanan. Hindari batu besar dan tepi sungai.
+4. Pantau minyak, suhu ketel, dan tekanan. Tombol **Isi minyak** muncul saat tersisa 25% atau kurang. Jika minyak habis, kapal hanyut. Isi kembali untuk memanaskan ketel di posisi saat ini.
+
+Tidak ada garis finis. Gunakan **Mulai ulang** untuk kembali ke titik awal. Suhu dan tekanan disederhanakan untuk permainan.
+
+## Kode dan aset
+
+- `index.html` memuat tampilan, indikator mesin, dan joystick.
+- `game.js` membangun kapal, sungai prosedural, shader air, simulasi gerak, serta suara Web Audio.
+- `three.min.js` adalah Three.js r160 dengan lisensi MIT di [THREE-LICENSE.txt](THREE-LICENSE.txt).
+
+## Sketsa awal
+
+![Tampak atas dan potongan samping kapal](Blueprint.svg)
